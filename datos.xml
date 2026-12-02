@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="catalogo.xsl"?>
+<!DOCTYPE catalogo SYSTEM "catalogo.dtd">
+<catalogo>
+  <producto id="p001">
+    <nombre>Colgante Oleaje</nombre>
+    <categoria>Collares</categoria>
+    <material>Larimar engarzado en plata 925</material>
+    <precio moneda="USD">145.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Gota de larimar con veteado en tonos turquesa, montada en cadena fina de plata.</descripcion>
+  </producto>
+  <producto id="p002">
+    <nombre>Aretes Brisa</nombre>
+    <categoria>Aretes</categoria>
+    <material>Larimar y plata 925</material>
+    <precio moneda="USD">88.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Pequeños aretes colgantes con piezas talladas a mano, ligeros para uso diario.</descripcion>
+  </producto>
+  <producto id="p003">
+    <nombre>Anillo Caribe</nombre>
+    <categoria>Anillos</categoria>
+    <material>Larimar sobre base de plata 925</material>
+    <precio moneda="USD">210.00</precio>
+    <disponible>no</disponible>
+    <descripcion>Anillo de piedra central ovalada con aro de plata pulido a espejo.</descripcion>
+  </producto>
+  <producto id="p004">
+    <nombre>Pulsera Mar Abierto</nombre>
+    <categoria>Pulseras</categoria>
+    <material>Cuentas de larimar y hilo encerado</material>
+    <precio moneda="USD">65.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Pulsera ajustable con cuentas de tamaños variados que dejan ver las vetas de la piedra.</descripcion>
+  </producto>
+  <producto id="p005">
+    <nombre>Broche Tortuga</nombre>
+    <categoria>Figuras</categoria>
+    <material>Larimar tallado con alfiler de plata</material>
+    <precio moneda="USD">120.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Figura de tortuga marina tallada en una sola pieza, ideal para chaquetas y bolsos.</descripcion>
+  </producto>
+  <producto id="p006">
+    <nombre>Dije Cielo de Barahona</nombre>
+    <categoria>Dijes</categoria>
+    <material>Larimar pulido con argolla de plata</material>
+    <precio moneda="USD">45.50</precio>
+    <disponible>no</disponible>
+    <descripcion>Dije pequeño con superficie pulida que refleja tonos celestes bajo la luz natural.</descripcion>
+  </producto>
+  <producto id="p007">
+    <nombre>Conjunto Costa Sur</nombre>
+    <categoria>Conjuntos</categoria>
+    <material>Larimar y plata 925</material>
+    <precio moneda="USD">260.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Collar y aretes a juego con piedras de la misma veta, presentados en estuche de regalo.</descripcion>
+  </producto>
+  <producto id="p008">
+    <nombre>Collar Espiral Azul</nombre>
+    <categoria>Collares</categoria>
+    <material>Larimar en espiral con cordón de seda</material>
+    <precio moneda="USD">98.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Cuentas de larimar en espiral sobre cordón de seda con cierre ajustable.</descripcion>
+  </producto>
+  <producto id="p009">
+    <nombre>Aretes Luna Caribeña</nombre>
+    <categoria>Aretes</categoria>
+    <material>Larimar tallado y plata 925</material>
+    <precio moneda="USD">110.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Aretes en forma de media luna con piedra tallada que capta la luz del día.</descripcion>
+  </producto>
+  <producto id="p010">
+    <nombre>Anillo Ola Pequeña</nombre>
+    <categoria>Anillos</categoria>
+    <material>Larimar y plata 925 ajustable</material>
+    <precio moneda="USD">76.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Anillo de aro delgado con piedra redonda, con talla ajustable de la 5 a la 9.</descripcion>
+  </producto>
+  <producto id="p011">
+    <nombre>Figura Delfín</nombre>
+    <categoria>Figuras</categoria>
+    <material>Larimar tallado a mano</material>
+    <precio moneda="USD">135.00</precio>
+    <disponible>no</disponible>
+    <descripcion>Escultura pequeña de delfín tallada en larimar, con base de madera para exhibir.</descripcion>
+  </producto>
+  <producto id="p012">
+    <nombre>Set Brazalete Oleaje</nombre>
+    <categoria>Pulseras</categoria>
+    <material>Larimar y plata 925</material>
+    <precio moneda="USD">180.00</precio>
+    <disponible>si</disponible>
+    <descripcion>Brazalete rígido de plata con incrustación de larimar en la cara superior.</descripcion>
+  </producto>
+</catalogo>
