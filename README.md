@@ -67,5 +67,3 @@ Si el resultado es `datos.xml validates`, el XML cumple el DTD. Esa salida sirve
 5. **2:40 – 3:00** Responsive: reduce la ventana o usa las herramientas de desarrollador para mostrar móvil y escritorio, y cierra con el enlace de GitHub Pages.
 
 Antes de entregar, abre el enlace del video y el de GitHub Pages en una ventana de incógnito.
-
-Sitio publicado con GitHub Pages. Catálogo: https://jreynosomarte19-a11y.github.io/-piedra-azul-larimar/catalog.html
