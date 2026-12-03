@@ -1,7 +1,7 @@
 /* ==========================================================
    Piedra Azul Larimar · Comportamiento del sitio
    - Menú móvil
-   - Carga del catálogo XML + XSLT
+   - Catálogo: lee el XML (incrustado o datos.xml) y arma las tarjetas
    - Validación del formulario de contacto
    ========================================================== */
 (function () {
@@ -51,37 +51,26 @@
     if (el) el.textContent = new Date().getFullYear();
   }
 
-  /* ---------- Catálogo dinámico ---------- */
+  /* ---------- Catálogo ---------- */
   async function initCatalogo() {
     const contenedor = document.getElementById('catalogo');
     if (!contenedor) return;
 
     try {
-      // Usa los datos incrustados en la página; si no existen, los pide al servidor.
-      const [xmlTexto, xslTexto] = await Promise.all([
-        obtenerTexto('datos', 'datos.xml'),
-        obtenerTexto('estilo-xsl', 'catalogo.xsl')
-      ]);
+      const textoXml = await obtenerTexto('datos', 'datos.xml');
+      const xml = new DOMParser().parseFromString(textoXml, 'application/xml');
 
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(xmlTexto, 'application/xml');
-      const xsl = parser.parseFromString(xslTexto, 'application/xml');
-
-      if (xml.querySelector('parsererror') || xsl.querySelector('parsererror')) {
-        throw new Error('El XML o la hoja XSLT tienen errores de sintaxis.');
+      if (xml.getElementsByTagName('parsererror').length > 0) {
+        throw new Error('Los datos del catálogo tienen errores de sintaxis.');
       }
 
-      const procesador = new XSLTProcessor();
-      procesador.importStylesheet(xsl);
-      const fragmento = procesador.transformToFragment(xml, document);
-
-      contenedor.replaceChildren(fragmento);
+      renderizarCatalogo(xml, contenedor);
       contenedor.setAttribute('aria-busy', 'false');
     } catch (error) {
       const aviso = document.createElement('p');
       aviso.className = 'error';
       if (window.location.protocol === 'file:') {
-        aviso.textContent = 'El catálogo no se puede abrir con doble clic. Súbelo a tu sitio web (GitHub Pages) o usa un servidor local.';
+        aviso.textContent = 'El catálogo no se pudo cargar. Abre la página desde tu sitio web o usa un servidor local.';
       } else {
         aviso.textContent = 'No fue posible cargar el catálogo. ' + error.message;
       }
@@ -90,6 +79,55 @@
     }
   }
 
+  function renderizarCatalogo(xml, contenedor) {
+    const productos = Array.from(xml.getElementsByTagName('producto'));
+    const disponibles = productos.filter((p) => textoDe(p, 'disponible') === 'si').length;
+
+    const resumen = document.createElement('p');
+    resumen.className = 'resumen';
+    resumen.textContent = `Mostrando ${productos.length} piezas (${disponibles} disponibles)`;
+
+    const tarjetas = productos.map(crearTarjeta);
+    contenedor.replaceChildren(resumen, ...tarjetas);
+  }
+
+  function crearTarjeta(producto) {
+    const disponible = textoDe(producto, 'disponible') === 'si';
+    const precioEl = producto.getElementsByTagName('precio')[0];
+    const moneda = precioEl ? precioEl.getAttribute('moneda') : '';
+
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'tarjeta';
+    tarjeta.id = producto.getAttribute('id') || '';
+
+    tarjeta.appendChild(crearEl('span', 'badge', textoDe(producto, 'categoria')));
+    tarjeta.appendChild(crearEl('h3', '', textoDe(producto, 'nombre')));
+    tarjeta.appendChild(crearEl('p', 'material', textoDe(producto, 'material')));
+    tarjeta.appendChild(crearEl('p', 'descripcion', textoDe(producto, 'descripcion')));
+
+    const pie = document.createElement('footer');
+    pie.appendChild(crearEl('span', 'precio', `${moneda} ${textoDe(producto, 'precio')}`.trim()));
+    pie.appendChild(disponible
+      ? crearEl('span', 'disponible', 'Disponible')
+      : crearEl('span', 'agotado', 'Agotado'));
+    tarjeta.appendChild(pie);
+
+    return tarjeta;
+  }
+
+  function crearEl(etiqueta, clase, texto) {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    el.textContent = texto;
+    return el;
+  }
+
+  function textoDe(padre, etiqueta) {
+    const el = padre.getElementsByTagName(etiqueta)[0];
+    return el ? el.textContent.trim() : '';
+  }
+
+  /* Usa el XML incrustado en la página; si no existe, lo pide al servidor. */
   function obtenerTexto(idIncrustado, ruta) {
     const incrustado = document.getElementById(idIncrustado);
     if (incrustado) return Promise.resolve(incrustado.textContent.trim());
