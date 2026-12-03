@@ -55,6 +55,9 @@
   async function initCatalogo() {
     const contenedor = document.getElementById('catalogo');
     if (!contenedor) return;
+    // El catálogo está escrito directamente en catalog.html para funcionar
+    // también en GitHub Pages sin depender de peticiones XML o XSLT.
+    if (contenedor.querySelector('.tarjeta')) return;
 
     try {
       const textoXml = await obtenerTexto('datos', 'datos.xml');
