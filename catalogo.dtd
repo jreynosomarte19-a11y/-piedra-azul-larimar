@@ -1,0 +1,15 @@
+<!-- DTD que valida la estructura de datos.xml -->
+<!ELEMENT catalogo (producto+)>
+
+<!ELEMENT producto (nombre, categoria, material, precio, disponible, descripcion)>
+<!ATTLIST producto id ID #REQUIRED>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT categoria (#PCDATA)>
+<!ELEMENT material (#PCDATA)>
+
+<!ELEMENT precio (#PCDATA)>
+<!ATTLIST precio moneda CDATA #REQUIRED>
+
+<!ELEMENT disponible (#PCDATA)>
+<!ELEMENT descripcion (#PCDATA)>
